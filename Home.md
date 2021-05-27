@@ -5,3 +5,4 @@
 ## Table of Contents
 
 1. [[Architecture]]
+1. [[Workstation Setup]]
