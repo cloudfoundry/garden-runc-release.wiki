@@ -1,0 +1,1 @@
+![Garden Architecture](diagrams/garden-architecture.svg)
