@@ -1,0 +1,1 @@
+In order to edit any of the diagrams in this Wiki, navigate to https://app.diagrams.net/?mode=github
