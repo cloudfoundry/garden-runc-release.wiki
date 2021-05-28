@@ -29,6 +29,7 @@ More details on the technologies underlying Linux containers.
 ## Cgroups
 
 * [_Introduction to Control Groups_](https://github.com/0xAX/linux-insides/blob/master/Cgroups/linux-cgroups-1.md) from [`0xAX/linux-insides`](https://github.com/0xAX/linux-insides)
+* The [`cgroups(7)`](https://man7.org/linux/man-pages/man7/cgroups.7.html) man page by [Michael Kerrisk](https://twitter.com/mkerrisk)
 * Linux Kernel documentation on CGroups
   - [cgroups v1](https://www.kernel.org/doc/Documentation/cgroup-v1/00-INDEX)
   - [cgroups v2](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html)
