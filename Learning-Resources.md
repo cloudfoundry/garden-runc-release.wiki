@@ -16,6 +16,10 @@ It's actually not that hard!
 * [_Containers From Scratch_](https://www.youtube.com/watch?v=8fi7uSYlOdc) by [Liz Rice](https://twitter.com/lizrice) ([code](https://github.com/lizrice/containers-from-scratch))
 * [_DIY Linux Containers_](https://github.com/georgethebeatle/diycontainers) by [Georgi Sabev](https://github.com/georgethebeatle) (Garden engineer)
 
+# The Garden Team Onboarding Track
+
+Use [garden-onboarding-tracker](https://github.com/masters-of-cats/garden-onboarding-tracker) to populate a PivotalTracker project with garden onboarding stories.
+
 # Digging deeper
 
 More details on the technologies underlying Linux containers.
