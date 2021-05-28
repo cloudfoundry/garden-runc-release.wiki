@@ -47,7 +47,7 @@ More details on the technologies underlying Linux containers.
 
 ## Other Linux resources
 
-* [Don’t Fear the Subreaper](https://medium.com/@william.la.martin/dont-fear-the-subreaper-19c8127c031e) by [William Martin](https://twitter.com/wlamartin) (ex-Garden engineer)
+* [_Don’t Fear the Subreaper_](https://medium.com/@william.la.martin/dont-fear-the-subreaper-19c8127c031e) by [William Martin](https://twitter.com/wlamartin) (ex-Garden engineer)
 * [The Linux Kernel documentation](https://www.kernel.org/doc/html/latest/)
 * [man7](https://man7.org/) by [Michael Kerrisk](https://twitter.com/mkerrisk)
 * [`0xAX/linux-insides`](https://github.com/0xAX/linux-insides)
