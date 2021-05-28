@@ -24,12 +24,12 @@ More details on the technologies underlying Linux containers.
  
 * The [_Linux Namespaces_](https://medium.com/@teddyking/linux-namespaces-850489d3ccf) series by [Ed King](https://twitter.com/edking2) (ex-Garden engineer)
 * [_Namespaces in Operation_](https://lwn.net/Articles/531114/) by [Michael Kerrisk](https://twitter.com/mkerrisk)
-* The [`namespaces(7)`](http://man7.org/linux/man-pages/man7/namespaces.7.html) man page by [Michael Kerrisk](https://twitter.com/mkerrisk)
+* The [`namespaces(7)`](http://man7.org/linux/man-pages/man7/namespaces.7.html) man page
 
 ## Cgroups
 
 * [_Introduction to Control Groups_](https://github.com/0xAX/linux-insides/blob/master/Cgroups/linux-cgroups-1.md) from [`0xAX/linux-insides`](https://github.com/0xAX/linux-insides)
-* The [`cgroups(7)`](https://man7.org/linux/man-pages/man7/cgroups.7.html) man page by [Michael Kerrisk](https://twitter.com/mkerrisk)
+* The [`cgroups(7)`](https://man7.org/linux/man-pages/man7/cgroups.7.html) man page
 * Linux Kernel documentation on CGroups
   - [cgroups v1](https://www.kernel.org/doc/Documentation/cgroup-v1/00-INDEX)
   - [cgroups v2](https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html)
