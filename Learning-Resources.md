@@ -1,6 +1,6 @@
 # What's a container?
 
-Setting the record straight on what containers are and are not.
+Thinking of containers as "lightweight virtual machines" can be misleading. This material helps understanding how containerisation works on Linux and how it compares to other ([OS-level](https://en.wikipedia.org/wiki/OS-level_virtualization) or [hardware](https://en.wikipedia.org/wiki/Hardware_virtualization)) [virtualisation](https://en.wikipedia.org/wiki/Virtualization) solutions.
 
 _"The greatest trick containers ever pulled was convincing the world they existed."_
 
@@ -10,15 +10,11 @@ _"The greatest trick containers ever pulled was convincing the world they existe
 
 ## Building a container from scratch
 
-It's actually not that hard!
+It's actually not that hard! A Linux process can be isolated with a few [system calls](https://en.wikipedia.org/wiki/System_call), even from the shell.
 
 * [_Building Containers From Scratch (for fun and profit)_](https://skillsmatter.com/skillscasts/7101-building-containers-from-scratch-for-fun-and-profit) and [_Build Your Own Container Using Less than 100 Lines of Go_](https://www.infoq.com/articles/build-a-container-golang) by [Julian Friedman](https://twitter.com/doctor_julz) (ex-Garden PM and engineer)
 * [_Containers From Scratch_](https://www.youtube.com/watch?v=8fi7uSYlOdc) by [Liz Rice](https://twitter.com/lizrice) ([code](https://github.com/lizrice/containers-from-scratch))
 * [_DIY Linux Containers_](https://github.com/georgethebeatle/diycontainers) by [Georgi Sabev](https://github.com/georgethebeatle) (Garden engineer)
-
-# The Garden Team Onboarding Track
-
-Use [garden-onboarding-tracker](https://github.com/masters-of-cats/garden-onboarding-tracker) to populate a PivotalTracker project with garden onboarding stories.
 
 # Digging deeper
 
@@ -66,3 +62,8 @@ More details on the technologies underlying Linux containers.
 * [`runc`](https://github.com/opencontainers/runc)
 * [`containerd`](https://containerd.io/)
 * [`github.com/containers`](https://github.com/containers)
+
+
+# Practicing with the Garden Team Onboarding Tracker
+
+The Onboarding Tracker is a way to practice what you have learned about Garden and containers. Use [garden-onboarding-tracker](https://github.com/masters-of-cats/garden-onboarding-tracker) to populate a Pivotal Tracker project with Garden onboarding stories.
