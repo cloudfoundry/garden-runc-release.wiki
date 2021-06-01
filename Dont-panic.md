@@ -20,7 +20,7 @@ Lot's of useful stuff, mostly the output of various commands executed on the die
 
 `dontpanic` ships as a [package](https://github.com/cloudfoundry/garden-runc-release/tree/develop/packages/dontpanic) within the `garden-runc-release` which means that the binary would be available on every diego cell running garden 1.17.1+. In the unlikely event that you are troubleshooting previous Garden, you could download the binary from the `dontpanic` [release page](https://github.com/cloudfoundry/dontpanic/releases)
 
-**NOTE**: As of writing this document, the latest `dontpanic` release is outdated, you may consider releasing a new version. There is no CI pipeline for that, you would have to that manually.
+**NOTE**: The latest `dontpanic` release _may be_ outdated, you could consider releasing a new version. There is no CI pipeline for that, you would have to that manually.
 
 ## How does it work?
 
