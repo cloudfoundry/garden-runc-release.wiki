@@ -24,7 +24,7 @@ Lot's of useful stuff, mostly the output of various commands executed on the die
 
 ## How does it work?
 
-1. The reporter logs onto the diego cell (via ssh), see how to ssh on a diego cell [below](#1-how-do-i-ssh-onto-a-diego-cell-vm)
+1. The reporter logs onto the diego cell (via ssh), see how to ssh on a diego cell [below](#how-do-i-ssh-onto-a-diego-cell-vm)
 1. The reporter switches to `root` via running `sudo su -`
 1. The reporter runs `/var/vcap/packages/dontpanic/bin/dontpanic` and relaxes until the `dontpanic` is done. Once it is done, it prints the location to the the produced report (it is produced in the `/var/vcap/data/tmp` directory)
 1. The reporter shares the report with the Garden team. The reporter might want to copy the report via `bosh scp` to their machine in order to make sharing easier.
