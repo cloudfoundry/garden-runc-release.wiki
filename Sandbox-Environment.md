@@ -1,10 +1,8 @@
-# Create your sandbox environment
-
-## Garden-only lightweight deployment
+# Garden-only lightweight deployment
 
 In most of the cases in order to test something Garden it is sufficient to create a `bosh` deployment with a single VM running a single job - the `garden` one. Such a deployment is quick to create, you can create a bunch of them, you can create containers, run processes, run tests, etc. without all the heavy CF machinery.
 
-### Eden deployments
+## Eden deployments
 
 `Eden` is a bosh director that has been already deployed on GCP and we use it for CI purposes and to create our own test deployments. It is easy to get the manifest from an existing deployment, modify it to meet your needs (e.g. mimic the garden configuration in the issue you are after) and deploy it. In order to do that:
 
@@ -88,7 +86,7 @@ Once you are done fooling around, you could delete your test deployment to save 
 bosh -d <your-deployment> delete-deployment
 ```
 
-### Local `bosh-lite` deployment
+## Local `bosh-lite` deployment
 
 **Warning**: As of the time of writing the article, creating local `bosh-lite` deployments does not work on MacOS Big Sur and VirtualBox 6.1 (see [this issue](https://github.com/cloudfoundry/bosh-deployment/issues/378) for details). The instructions below should otherwise work, take them with a grain of salt though.
 
@@ -132,11 +130,11 @@ bosh -d garden-runc delete-deployment
 BOSH_ACTION=delete ~/workspace/garden-dotfiles/executables/deploy-lite.sh
 ```
 
-## CF deployments
+# CF deployments
 
 Lightweight Garden deployments are unfortunately not always sufficient to reproduce a problem, for example you may be after a weird interaction between Garden and Diego. In those cases you would probably need a full CF.
 
-### Lite me up
+## Lite me up
 
 The cheapest and fastest way to have yourself a full-blow CF deployment is `lite-me-up` - a [script](https://github.com/cloudfoundry/garden-ci/blob/master/directors/lite-me-up.sh) that creates a bosh-lite CF deployment on GCP
 
@@ -187,7 +185,7 @@ source cfoo/bosh-env
 
 Do not forget to push the changes made by the script to git!
 
-### Fat me up
+## Fat me up
 
 Although `lite-me-up` would create a full-blown CF deployment, it is still a `bosh-lite` one which differs a bit from the "real thing". If you are desperate for a real-world deployment, you could use [fat-me-up](https://github.com/cloudfoundry/garden-ci/blob/master/directors/fat-me-up.sh) - it is quite similar to `lite-me-up` (see above) but the deployments it creates are `bbl` ones.
 It does not support providing ops files via environment variables, you would have to edit the script to suite your needs.
