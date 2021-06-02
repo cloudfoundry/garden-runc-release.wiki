@@ -1,4 +1,4 @@
-This document lists the Github repositories the Garden team has been responsible for. The document does not cover all [repositories](https://github.com/cloudfoundry?q=garden&type=&language=&sort=) containing `garden` in their name as we have lost our tribal knowledge on them. Probably they have been used in the past.
+This document lists the Github repositories the Garden team has been responsible for. The document does not cover all [repositories](https://github.com/cloudfoundry?q=garden&type=&language=&sort=) containing `garden` in their name as we have lost our tribal knowledge on some of them. Probably they have been used in the past.
 
 # The Garden Code
 
@@ -8,6 +8,7 @@ https://github.com/cloudfoundry/garden-runc-release is the bosh release of Garde
 
 - bosh jobs
 - bosh packages
+- Garden submodules
 - utilities used by the bosh jobs, such as `greenskeeper` and `thresholder`
 - test utilities
 
