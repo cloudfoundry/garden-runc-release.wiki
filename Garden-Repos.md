@@ -20,7 +20,7 @@ Garden depends on external components that did not support go modules at the tim
 
 ### dontpanic
 
-https://github.com/cloudfoundry/dontpanic is the Garden diagnostics tool, refer to [[Dont-panic]] for more details
+https://github.com/cloudfoundry/dontpanic is the Garden diagnostics tool, refer to [[Don't panic!]] for more details
 
 ### garden
 
