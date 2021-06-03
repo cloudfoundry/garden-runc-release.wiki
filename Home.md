@@ -5,7 +5,9 @@
 ## Table of Contents
 
 1. [[Learning Resources]]
-1. [[Workstation Setup]]
+1. Setting things up
+    1. [[Workstation Setup]]
+    1. [[Git Repositories]] (includes instructions on how to commit code)
 1. [[Architecture]]
 1. Troubleshooting
     1. [[Don't panic!]]
