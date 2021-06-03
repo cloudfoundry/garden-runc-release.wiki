@@ -5,8 +5,8 @@
 ## Table of Contents
 
 1. [[Learning Resources]]
-1. [[Architecture]]
 1. [[Workstation Setup]]
-1. [[Dont-panic]]
-1. [[Sandbox Environment]]
-1. [[Garden Repos]]
+1. [[Architecture]]
+1. Troubleshooting
+    1. [[Don't panic!]]
+    1. [[Creating sandbox environments for debugging]]
