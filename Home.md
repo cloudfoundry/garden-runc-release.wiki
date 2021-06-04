@@ -6,19 +6,20 @@ Garden is not actually developed at the moment, but it is maintained: the team t
 
 The Garden team is currently composed by:
 
-* [`@danail-branekov`](https://github.com/danail-branekov)
-* [`@gcapizzi`](https://github.com/gcapizzi)
-* [`@georgethebeatle`](https://github.com/georgethebeatle)
-* [`@kieron-dev`](https://github.com/kieron-dev)
-* [`@mnitchev`](https://github.com/mnitchev)
+- [`@danail-branekov`](https://github.com/danail-branekov)
+- [`@gcapizzi`](https://github.com/gcapizzi)
+- [`@georgethebeatle`](https://github.com/georgethebeatle)
+- [`@kieron-dev`](https://github.com/kieron-dev)
+- [`@mnitchev`](https://github.com/mnitchev)
 
 ## Table of Contents
 
 1. [[Learning Resources]]
 1. Setting things up
-    1. [[Workstation Setup]]
-    1. [[Git Repositories]] (includes instructions on how to commit code)
+   1. [[Workstation Setup]]
+   1. [[Git Repositories]] (includes instructions on how to commit code)
+   1. [[Testing]]
 1. [[Architecture]]
 1. Troubleshooting
-    1. [[Don't panic!]]
-    1. [[Creating sandbox environments for debugging]]
+   1. [[Don't panic!]]
+   1. [[Creating sandbox environments for debugging]]
