@@ -9,7 +9,7 @@ The Garden team is currently composed by:
 * [`@danail-branekov`](https://github.com/danail-branekov)
 * [`@gcapizzi`](https://github.com/gcapizzi)
 * [`@georgethebeatle`](https://github.com/georgethebeatle)
-* [`@kieron-dev`](https://github.com/danail-branekov)
+* [`@kieron-dev`](https://github.com/kieron-dev)
 * [`@mnitchev`](https://github.com/mnitchev)
 
 ## Table of Contents
