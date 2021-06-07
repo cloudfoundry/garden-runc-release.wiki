@@ -37,7 +37,7 @@ The [RunRunC implementation](https://github.com/cloudfoundry/guardian/blob/maste
 
 ### Dadoo
 
-[Da Doo ron ron](https://www.youtube.com/watch?v=L0dikX80Ed8) sounds like `dadoo runs runc` which makes `dadoo` a perfect name for a component that invokes the `runc` binary. It also acts as a shim between Garden and the container itself. For every container there is a running `dadoo` process which lives during the container lifetime. The `dadoo` process does not exit when `Guardian` shuts down thus allowing `Guardian` to connect to containers that already exist upon server restart.
+[Da Doo ron ron](https://www.youtube.com/watch?v=L0dikX80Ed8) sounds like `dadoo runs runc` which makes `dadoo` a perfect name for a component that invokes the `runc` binary. It also acts as a shim between Garden and the container itself. For every process running in a Garden container there is a running `dadoo` process which is the parent of the container process. The `dadoo` process does not exit when `Guardian` shuts down thus allowing it to connect to processes that already exist upon garden server restart.
 
 ### Depot
 
