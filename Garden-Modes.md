@@ -59,12 +59,12 @@ In garden this is handled by [dadoo](https://github.com/cloudfoundry/guardian/bl
 So when users are execing processes the garden server is effectively running `dadoo exec runc exec`
 which makes dadoo the parent of the container process.
 Dadoo will wait for the container process to exit and writes its exit code as well as the standard streams contents
-to several pipes that live in the depot under <container-handle>/<process-id>/.
+to several pipes that live in the depot under &lt;container-handle>/&lt;process-id>/.
 The garden server uses those pipes to obtain information about container processes.
 
 Running a pea process is similar to running a normal process,
 but since a pea has its own rootfs it needs to have its own runc bundle in the depot.
-A directory is created for the pea process under <container-handle>/<process-id>
+A directory is created for the pea process under &lt;container-handle>/&lt;process-id>
 and the bundle is serialized to `config.json` there.
 The pea is invoked using `dadoo run runc run` with the process directory,
 and standard streams and the exit code are output to pipes as for normal processes.
@@ -87,7 +87,7 @@ There are some differences in terminology when using containerd:
 - Processes running in a container are still _processes_.
 
 Containerd has its own filesystem for state storage (usually at `/var/vcap/data/containerd`).
-For example, container bundles will stored by containerd in <containerd-root-dir>/state/io.containerd.runtime.v2.task/<namespace>/<container-handle>/config.json
+For example, container bundles will stored by containerd in &lt;containerd-root-dir>/state/io.containerd.runtime.v2.task/&lt;namespace>/&lt;container-handle>/config.json
 where namespace is usually 'garden'.
 This means garden no longer has to store any information about container state in the depot.
 Kawasaki does however create `hosts` and `resolv.conf` files there, so the depot is not completely gone in this mode.
