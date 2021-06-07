@@ -1,4 +1,4 @@
-# Tesing Garden
+# Testing Garden
 
 In Garden we have always taken testing quite seriously. The whole code base had been developed in a test driven manner, which basically means that there are tons of tests. We never really measured our code coverage but we suspect it is pretty darn high. Due to the low level nature of the project and its use of linux kernel primitives some tests can only run on linux. Some of our tests are being run on both linux and windows to check cross platform compatibility. Since we are all working on Mac OS machines all our tests rely heavily on [Concourse](https://concourse-ci.org/) - a continuous integration system that can run both linux and windows nodes. We also like [Ginkgo](https://onsi.github.io/ginkgo/) - a golang BDD testing framework powering all our test suites.
 
