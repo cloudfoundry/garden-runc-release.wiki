@@ -39,7 +39,7 @@ When `containerd-socket` is not defined, garden is in _runc-mode_.
 
 ### Runc Mode
 
-In _runc-mode_, garden [wires runrunc](https://github.com/cloudfoundry/guardian/blob/9bb7efcc2d8ee845477e649af161f79240edbeba/guardiancmd/command.go#L643-L651) as the [containerizer](./Architecture#containerizer).
+In _runc-mode_, garden [wires runrunc](https://github.com/cloudfoundry/guardian/blob/9bb7efcc2d8ee845477e649af161f79240edbeba/guardiancmd/command.go#L643-L651) as the [containerizer](./Garden-Architecture#containerizer).
 A key feature is the _depot_.
 This is normally stored at `/var/vcap/data/garden/depot`.
 This is a directory storing the state of all running containers and processes.
