@@ -25,21 +25,45 @@ Garden has the following types of test suites:
 - **acceptance tests**: these live in their own [repo](https://github.com/cloudfoundry/garden-integration-tests) and depend on a full deployment of the product they are testing. Since they are run against a given deploment, they cannot alter its configurations.
 - **performance tests**: these live in their own [repo](https://github.com/cloudfoundry/garden-performance-acceptance-tests)
 
-Given that all our test scripts are a bit different you may want to read them to fully understand their behaviour, here are a few examoles of our most imporant test scripts.
+Given that all our test scripts are a bit different you may want to read them to fully understand their behaviour, here are a few examples of our most imporant test scripts.
 
-## Running garden-run-release tests
+## Running garden-runc-release tests
 
 - `./scripts/test -a`: runs all tests in parallel in tmux split windows. This is how we usually run these tests to save time. However you have to have tmux installed and configured.
-- `./scripts/test `
-- `./scripts/test `
-- TODO: focusing tests, untilItFails, etc
+- `./scripts/test `: runs all tests serially, no tmux needed, but takes more time
+
+### Included tests
+
+'All tests' includes:
+
+- all garden tests
+
+- all guardian tests, run in the following modes:
+
+  - runc mode
+  - containerd for containers, runc for processes
+  - containerd for containers, runc for processes with CPU throttling enabled
+  - containerd for containers and processes
+  - winc mode on Windows worker VMs
+
+- garden acceptance tests (GATs), in the following modes
+
+  - runc mode
+  - containerd for containers
+  - garden in standalone mode
 
 ## Running grootfs tests
 
-- `./script/test -a`: runs all tests in parallel in tmux split windows.
+- `./script/test -i`: runs all integration tests
 - `./script/test -u`: runs all unit tests
-- TODO: focusing tests, untilItFails, etc
+- `./script/test <path>`: runs all unit tests at <path>
+- `./script/test -a`: runs all tests in parallel in tmux split windows.
 
-## Flakes
+### Included tests
 
-TODO: what is a flake, https://medium.com/@teddyking/the-night-is-dark-and-full-of-flakes-29c529404c3c
+'All tests' includes:
+
+- unit tests
+- integration tests in following modes:
+  - privileged (grootfs running as root)
+  - unprivileged (grootfs running as uid 5000, gid 5000)
