@@ -85,7 +85,7 @@ In order to troubleshoot an issue it is best to reproduce it in a local minimal 
 
 ### Create your sandbox environment
 
-Check out the [[Sandbox-Environment]] wiki page.
+Check out the [[Creating-sandbox-environments-for-debugging]] wiki page.
 
 ### Calling the Garden API
 
