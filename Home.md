@@ -14,12 +14,13 @@ The Garden team is currently composed by:
 
 ## Table of Contents
 
-1. [[Learning Resources]]
-1. Setting things up
-   1. [[Workstation Setup]]
-   1. [[Git Repositories]] (includes instructions on how to commit code)
-   1. [[Testing]]
-1. [[Architecture]]
+1. Learning
+    1. [[Containers Resources|Learning Resources]]
+    1. [[Garden Architecture|Architecture]]
+1. Working on Garden
+    1. [[Workstation Setup]]
+    1. [[Git Repositories]] (includes instructions on how to commit code)
+    1. [[Testing]]
 1. Troubleshooting
-   1. [[Don't panic!]]
-   1. [[Creating sandbox environments for debugging]]
+    1. [[Don't panic!]]
+    1. [[Creating sandbox environments for debugging]]
