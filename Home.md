@@ -17,7 +17,7 @@ The Garden team is currently composed by:
 1. Learning
    1. [[Containers Resources]]
    1. [[Garden Architecture]]
-   1. [[Garden Modes]
+   1. [[Garden Modes]]
 1. Working on Garden
    1. [[Workstation Setup]]
    1. [[Git Repositories]] (includes instructions on how to commit code)

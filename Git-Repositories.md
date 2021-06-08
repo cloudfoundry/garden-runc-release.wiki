@@ -52,7 +52,7 @@ https://github.com/cloudfoundry/netplugin-shim is the network plugin shim server
 
 ## Garden Performance Acceptance Tests (GPATs)
 
-https://github.com/cloudfoundry/garden-performance-acceptance-tests contains the performance acceptance tests for Garden. As of today, the [only performance test](https://github.com/cloudfoundry/garden-performance-acceptance-tests/blob/bb9a3d891df70e02a4174e2089a74db0872e3609/create_test.go#L23) is that containers creation should take less than 1.5 seconds.
+https://github.com/cloudfoundry/garden-performance-acceptance-tests contains the performance acceptance tests for Garden. The main [performance test suite](https://github.com/cloudfoundry/garden-performance-acceptance-tests/blob/bb9a3d891df70e02a4174e2089a74db0872e3609/create_test.go#L23) asseerting that container creation should take less than 1.5 seconds.
 
 ## The CPU Entitlement CF CLI plugin
 
