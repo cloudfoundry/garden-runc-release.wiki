@@ -162,29 +162,20 @@ Garden deployments in the gating group in CI are all deployed on a director name
 
 Here is a short description of each one:
 
-- **baobab** - This is a garen deployment with default properties that we run
-  the periodic performance tests suite (GPATS) against. It is redeployed daily.
-  Tests are run once a day and results are posted in the `garden-ci` channel in
-  slack.
-- **clean-garden** - This is another deployment with default properties. We run
-  the acceptance tests (GATS) against it on each commit in garden-runc-release
-- **ci-boshlite** - This is a lite deployment of the
-  [bosh director](https://github.com/cloudfoundry/bosh-deployment). We are running
-  our GATS agains the garden server in that deployment to make sure it works
-  fine.
-- **ci-boshlite-latest-grr** - Same as above, but we are using the latest
-  release candidate built by our pipeline
-- **concourse** - This is concourse itself. It is deployed on Eden.
-- **containerd-garden** - deployed with CONTAINERD_ENABLED=true. See [[Garden Modes]]
-- **cputhrottle-garden** - deployed with experimental_cpu_throttling enabled. See [[CPU Entitlements]] (TODO: link)
-- **jackalberry-garden** - a clean garden deployment used to run the
-  [garden-integration-tests/performance suite](https://github.com/cloudfoundry/garden-integration-tests/tree/master/performance)
-- **nerdful-garden** - deployed with CONTAINERD_ENABLED=true and
-  CONTAINERD_FOR_PROCESSES_ENABLED=true. See [[Garden-Modes]]
-- **performance-garden** - a clean garden deployment used to run the
-  [garden-performance-acceptance-tests](https://github.com/cloudfoundry/garden-performance-acceptance-tests)
-- **rootless-garden** - a garden deployment with experimental_rootless_mode enabled
-- **treehouse-garden** - a windows garden deployment
+| Name                       | Description                                                                                                                                                                                                                       |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **baobab**                 | This is a garen deployment with default properties that we run the periodic performance tests suite (GPATS) against. It is redeployed daily. Tests are run once a day and results are posted in the `garden-ci` channel in slack. |
+| **clean-garden**           | This is another deployment with default properties. We run the acceptance tests (GATS) against it on each commit in garden-runc-release                                                                                           |
+| **ci-boshlite**            | This is a lite deployment of the [bosh director](https://github.com/cloudfoundry/bosh-deployment). We are running our GATS agains the garden server in that deployment to make sure it works fine.                                |
+| **ci-boshlite-latest-grr** | Same as above, but we are using the latest release candidate built by our pipeline                                                                                                                                                |
+| **concourse**              | This is concourse itself. It is deployed on Eden.                                                                                                                                                                                 |
+| **containerd-garden**      | deployed with CONTAINERD_ENABLED=true. See [[Garden Modes]]                                                                                                                                                                       |
+| **cputhrottle-garden**     | deployed with experimental_cpu_throttling enabled. See [[CPU Entitlements]] (TODO: link)                                                                                                                                          |
+| **jackalberry-garden**     | a clean garden deployment used to run the [garden-integration-tests/performance suite](https://github.com/cloudfoundry/garden-integration-tests/tree/master/performance)                                                          |
+| **nerdful-garden**         | deployed with CONTAINERD_ENABLED=true and CONTAINERD_FOR_PROCESSES_ENABLED=true. See [[Garden-Modes]]                                                                                                                             |
+| **performance-garden**     | a clean garden deployment used to run the [garden-performance-acceptance-tests](https://github.com/cloudfoundry/garden-performance-acceptance-tests)                                                                              |
+| **rootless-garden**        | a garden deployment with experimental_rootless_mode enabled                                                                                                                                                                       |
+| **treehouse-garden**       | a windows garden deployment                                                                                                                                                                                                       |
 
 ## cf deployments
 
