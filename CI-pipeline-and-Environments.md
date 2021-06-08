@@ -41,7 +41,7 @@ can be found
 
 The tasks and scripts directories do not contain all of the tasks definitions
 that the pipelines use. Other repositories contain task and script definitions
-in the `ci` directory in the root of the repository. Here is a list of of them:
+in the `ci` directory in the root of the repository. Here is a list of them:
 
 - [garden-runc-release](https://github.com/cloudfoundry/garden-runc-release/tree/develop/ci)
 - [grootfs](https://github.com/cloudfoundry/grootfs/tree/master/ci)
@@ -51,27 +51,40 @@ in the `ci` directory in the root of the repository. Here is a list of of them:
 - [idmapper](https://github.com/cloudfoundry/idmapper/tree/master/ci)
 - [cpu-entitlement-plugin](https://github.com/cloudfoundry/cpu-entitlement-plugin/tree/master/ci)
 
-For example the [guardian job](), which runs test for guardian has its [task definition]() and [script]() in garden-runc-release.
-
-- where the concourse pipeline definitions live
-- explanation on how it's structured
-- explain where to find tasks and example
+For example the [guardian job](https://garden.ci.cf-app.com/teams/main/pipelines/main/jobs/guardian/builds), which runs test for guardian has its [task definition](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/tasks/guardian.yml) and [script](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/scripts/guardian) in garden-runc-release.
 
 ### The garden-ci docker image
 
-TODO: explain what this image is and how to bump something in it
+All concourse jobs in Garden CI run on top the [cfgarden/garden-ci](https://github.com/cloudfoundry/garden-dockerfiles/blob/master/garden-ci/Dockerfile) docker image.
+This image contains all dependencies of our tests and the scripts used to run them. If you need to add something in that image, please do the following:
+
+1. modify the garden-ci Dockerfile and build a new version of the image by
+   running `make garden-ci`
+1. tag the image with the dessired new version (check the latest version
+   [here](https://github.com/cloudfoundry/garden-ci/blob/master/ci/pipelines/common/ci-image.yml#L6)
+1. push the new version of the image
+1. change the version of
+   [the concourse resource](https://github.com/cloudfoundry/garden-ci/blob/master/ci/pipelines/common/ci-image.yml#L6)
+   and reconfigure the pipeline
+1. run `garden-runc-release/scripts/test` -a to make sure nothing is broken
+   (repeat steps above if it is)
 
 ### Applying your changes
 
-TODO: how to reconfigure the pipeline (you also need lastpass)
+To apply your changes to the pipeline you simply need to run the
+[scripts/reconfigure-pipeline](https://github.com/cloudfoundry/garden-ci/blob/master/scripts/reconfigure-pipeline)
+in the garden-ci repository. Note that you need LastPass access to the garden
+shared vault in order to do this. Also keep in mind that in order to change
+tasks or scripts you need to push to the repository containing them.
 
-## Deploying and upgrading
+## Upgrading
 
-TODO:
-
-- where the bosh deployment lives
-- how to deploy concourse
-- steps on how to upgrade concourse version
+To upgrade the concourse version checkout the desired version tag in the
+[concourse-bosh-deployment submodule](https://github.com/cloudfoundry/garden-ci/tree/master/modules).
+Then just run the [deploy script](https://github.com/cloudfoundry/garden-ci/tree/master/directors/eden/deployments/concourse/deploy.sh)
+on the bosh deployment in eden. If you run into problems check out this
+[wiki page](https://github.com/cloudfoundry/garden-wiki/wiki/Upgrading-Concourse)
+for some troubleshooting suggestions.
 
 # The _main_ pipeline
 
@@ -103,7 +116,8 @@ The main pipeline has several groups (tabs) which do different things. They are:
   [Garden tracker](https://www.pivotaltracker.com/n/projects/1158420) to their own
   section in the icebox and converts them to chores.
 
-- **groot** - runs groot tests for both linux and windows (also has a periodic). It is separate since it is not a part of garden-runc-release
+- **groot** - runs groot tests for both linux and windows (also has a
+  periodic). It is separate since it is not a part of garden-runc-release
 
 - **cpu-entitlements-plugin** - runs tests for the cpu-entitlement-plugin
 
