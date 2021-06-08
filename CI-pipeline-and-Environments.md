@@ -127,13 +127,64 @@ refreshed whenever we make a change.
 
 ## Flakes
 
-TODO: explain flakes and flake-hunter
+Given the amount of tests running in our pipeline it often happens that a couple of tests
+would faild sporadically. We call this a snowflake or just flake for short. Sometimes these
+flakes indicate problems in the code, but more often are test problems or simply instabilities
+of the environments. We tend to ignore problems that occur just once or twice or are related toj
+external factors (e.g. docker hub is down), but if a problem persists we look into it in order
+to make our code and tests more stable.
+
+But how do you know if a test failure is a one-off or a regular flake? We have built a
+tool to search for particular test failures in the Concourse history. It is called
+[flake-hunter](https://github.com/masters-of-cats/concourse-flake-hunter). Here is how
+you use it:
+
+```
+concourse-flake-hunter -c https://garden.ci.cf-app.com/ -n main search <regexp>
+```
+
+The tool will keep listing matching build failures until you Ctrl+c or the history is
+exhausted. This way you can determine how a flake behaves over time.
+
+For more information on our experiences with flakes, check out this [blog post](https://medium.com/@teddyking/the-night-is-dark-and-full-of-flakes-29c529404c3c) by one of Garden's former team members
 
 # Enviroments
 
+Like we said earlier, tests in our CI run against live garden bosh deployments with different ops files (flavours) enabled. We also have full CF deployments. Here is a list of these deployments:
+
 ## eden environments
 
-TODO:
+Garden deployments in the gating group in CI are all deployed on a director named `eden`. In order to target the `Eden` director and list the deployed environments do the following:
+
+1. navigate to `garden-ci/directors/eden`
+1. execute `direnv allow` to init the environment (you need to be logged on to LastPass)
+1. bosh deployments
+
+Here is a short description of each one:
+
+- **baobab** - This is a garen deployment with default properties that we run
+  the periodic performance tests suite (GPATS) against. It is redeployed daily.
+  Tests are run once a day and results are posted in the `garden-ci` channel in
+  slack.
+- **clean-garden** - This is another deployment with default properties. We run
+  the acceptance tests (GATS) against it on each commit in garden-runc-release
+- **ci-boshlite** - This is a lite deployment of the
+  [bosh director](https://github.com/cloudfoundry/bosh-deployment). We are running
+  our GATS agains the garden server in that deployment to make sure it works
+  fine.
+- **ci-boshlite-latest-grr** - Same as above, but we are using the latest
+  release candidate built by our pipeline
+- **concourse** - This is concourse itself. It is deployed on Eden.
+- **containerd-garden** - deployed with CONTAINERD_ENABLED=true. See [[Garden Modes]]
+- **cputhrottle-garden** - deployed with experimental_cpu_throttling enabled. See [[CPU Entitlements]] (TODO: link)
+- **jackalberry-garden** - a clean garden deployment used to run the
+  [garden-integration-tests/performance suite](https://github.com/cloudfoundry/garden-integration-tests/tree/master/performance)
+- **nerdful-garden** - deployed with CONTAINERD_ENABLED=true and
+  CONTAINERD_FOR_PROCESSES_ENABLED=true. See [[Garden-Modes]]
+- **performance-garden** - a clean garden deployment used to run the
+  [garden-performance-acceptance-tests](https://github.com/cloudfoundry/garden-performance-acceptance-tests)
+- **rootless-garden** - a garden deployment with experimental_rootless_mode enabled
+- **treehouse-garden** - a windows garden deployment
 
 - direnv allow and the need for lastpass
 - list the different environment flavours
@@ -143,3 +194,5 @@ TODO:
 ## cf deployments
 
 TODO: what cf envrironments we have and how to target them
+
+TODO: slowmobius
