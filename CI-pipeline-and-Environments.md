@@ -1,6 +1,4 @@
-# CI pipeline and Environments
-
-## Councourse
+# Councourse
 
 For our CI pipeline we've chosen Concourse. In their own words Concourse is a
 "pipeline-based continuous thing-doer". If you're unfamilliar, it lets you
@@ -17,7 +15,7 @@ On the Garden team, we manage our own concourse deployment using BOSH and you
 can look at the Dasboard over at
 [garden.ci.cf-app.com](https://garden.ci.cf-app.com/).
 
-### Show me some yaml
+## Show me some yaml
 
 Like we mentioned, Concourse uses yaml to define a pipeline and our yaml
 definitions can be found on the
@@ -59,15 +57,15 @@ For example the [guardian job](), which runs test for guardian has its [task def
 - explanation on how it's structured
 - explain where to find tasks and example
 
-#### The garden-ci docker image
+### The garden-ci docker image
 
 TODO: explain what this image is and how to bump something in it
 
-#### Applying your changes
+### Applying your changes
 
 TODO: how to reconfigure the pipeline (you also need lastpass)
 
-### Deploying and ugrading
+## Deploying and upgrading
 
 TODO:
 
@@ -75,7 +73,7 @@ TODO:
 - how to deploy concourse
 - steps on how to upgrade concourse version
 
-## The _main_ pipeline
+# The _main_ pipeline
 
 The main pipeline has several groups (tabs) which do different things. They are:
 
@@ -113,13 +111,13 @@ There is only one other pipeline: the garden-godoc. Since Garden is a client
 ment as the main way for users to interact with us, it needs to have its godocs
 refreshed whenever we make a change.
 
-### Flakes
+## Flakes
 
 TODO: explain flakes and flake-hunter
 
-## Enviroments
+# Enviroments
 
-### eden environments
+## eden environments
 
 TODO:
 
@@ -128,6 +126,6 @@ TODO:
 - adding a new environemnt (for example how we added the bionic one)
 - if you need a one off environment on eden consult the other wiki page
 
-### cf deployments
+## cf deployments
 
 TODO: what cf envrironments we have and how to target them
