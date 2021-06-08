@@ -22,7 +22,7 @@ The Garden team is currently composed by:
    1. [[Workstation Setup]]
    1. [[Git Repositories]] (includes instructions on how to commit code)
    1. [[Testing]]
-   1. [[CI pipeline and Environments]]
+   1. [[CI Pipeline and Environments]]
 1. Troubleshooting
    1. [[Don't panic!]]
    1. [[Creating sandbox environments for debugging]]
