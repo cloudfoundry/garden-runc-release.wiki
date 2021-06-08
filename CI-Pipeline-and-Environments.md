@@ -186,11 +186,6 @@ Here is a short description of each one:
 - **rootless-garden** - a garden deployment with experimental_rootless_mode enabled
 - **treehouse-garden** - a windows garden deployment
 
-- direnv allow and the need for lastpass
-- list the different environment flavours
-- adding a new environemnt (for example how we added the bionic one)
-- if you need a one off environment on eden consult the other wiki page
-
 ## cf deployments
 
 TODO: what cf envrironments we have and how to target them
