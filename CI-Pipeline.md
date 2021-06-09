@@ -160,7 +160,7 @@ backed by a file in an s3 bucket.
 
 When you hit shipit the following steps take place:
 
-1. A bosh new bosh release is created from the latest release candidate
+1. A new bosh release is created from the latest release candidate
 1. The bosh release tarball is uploaded to an s3 bucket (so that it is
    availabel on
    https://bosh.io/releases/github.com/cloudfoundry/garden-runc-release)
