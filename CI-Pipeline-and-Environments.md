@@ -179,7 +179,7 @@ by one of Garden's former team members
 Another nasty type of test failure is when a test hangs indefinitley. This is
 hard to spot, since it appears the same as any other running job, but it blocks
 the pipeline. In order to spot these problems we are running all
-garden-runc-release tests ([[Testing#running-garden-runc-release-tests]])
+[garden-runc-release tests](Testing#running-garden-runc-release-tests)
 with a tool called
 [slowmobius](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/helpers/slowmobius).
 Slowmobius wathes the tests and if they take too long fails the job and posts
