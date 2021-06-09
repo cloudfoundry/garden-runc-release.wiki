@@ -162,7 +162,7 @@ When you hit shipit the following steps take place:
 
 1. A new bosh release is created from the latest release candidate
 1. The bosh release tarball is uploaded to an s3 bucket (so that it is
-   availabel on
+   available on
    https://bosh.io/releases/github.com/cloudfoundry/garden-runc-release)
 1. A new github draft release is created with the all-in-one garden binary
    attached
