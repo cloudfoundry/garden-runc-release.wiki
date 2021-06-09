@@ -182,7 +182,7 @@ the pipeline. In order to spot these problems we are running all
 [garden-runc-release tests](Testing#running-garden-runc-release-tests)
 with a tool called
 [slowmobius](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/helpers/slowmobius).
-Slowmobius wathes the tests and if they take too long fails the job and posts
+Slowmobius watches the tests and if they take too long fails the job and posts
 to slack. The timeout as well as the slowmobius slack icon can be configured
 [here](https://github.com/cloudfoundry/garden-ci/blob/2e6898f943fc1fdec1f37f80c8d7d2f0769495e2/ci/vars/gcp.yml#L16-L18).
 The pipeline needs to be reloaded for the changes to take effect.
