@@ -1,8 +1,6 @@
-# Enviroments
-
 Tests in our CI run against live garden bosh deployments with different ops files (flavours) enabled. We also have full CF deployments. Here is a list of these deployments:
 
-## Eden Environments
+# Eden Environments
 
 Garden deployments in the gating group in CI are all deployed on a director named `eden`. In order to target the `Eden` director and list the deployed environments do the following:
 
@@ -39,7 +37,7 @@ bosh -d clean-garden manifest > new-garden-env.yml
 bosh -d new-garden-env deploy new-garden-env.yml
 ```
 
-## CF Deployments
+# CF Deployments
 
 Given that Garden is the container engine of Cloud Foundry, at some point it is
 natural to want to spin up a full cf deployment for testing, though we tend to
@@ -67,6 +65,6 @@ against them. Let's introduce each one in short.
 | **sleepygary**   | This one is used for benchmarking app creation time on a standard cf deployment.                                                                                                                                                                                        |
 | **croptopmorty** | This one has OCI mode turned on and is used for running the same app creation benchmarks in order to show that OCI mode is (hopefully) more efficient.                                                                                                                  |
 
-## Wavefron monitoring
+# Wavefront
 
 TODO
