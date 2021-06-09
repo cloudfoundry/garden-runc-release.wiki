@@ -51,7 +51,27 @@ in the `ci` directory in the root of the repository. Here is a list of them:
 - [idmapper](https://github.com/cloudfoundry/idmapper/tree/master/ci)
 - [cpu-entitlement-plugin](https://github.com/cloudfoundry/cpu-entitlement-plugin/tree/master/ci)
 
-For example the [guardian job](https://garden.ci.cf-app.com/teams/main/pipelines/main/jobs/guardian/builds), which runs test for guardian has its [task definition](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/tasks/guardian.yml) and [script](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/scripts/guardian) in garden-runc-release.
+For example the [guardian job](https://garden.ci.cf-app.com/teams/main/pipelines/main/jobs/guardian/builds),
+which runs test for guardian has its
+[task definition](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/tasks/guardian.yml)
+and [script](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/scripts/guardian)
+in garden-runc-release.
+
+## The Concourse CLI
+
+If you want to make changes to any of those task definitions and test them
+locally before pushing them and run them in the web ui you can use `fly` - the
+Concourse cli. You can download `fly` from the homepage of Concourse or form
+their [release page](https://github.com/concourse/concourse/releases) on
+github. Here is how to run the aforementioned guardiand task:
+
+```
+fly -t garden-ci execute -c "$HOME/workspace/garden-runc-release/ci/tasks/guardian.yml" -i gr-release-develop="$HOME/workspace/garden-runc-release"
+```
+
+You have to provide all inputs declared in the task yaml, some of which might
+be outputs of other tasks. For more information, please check out the fly [help
+page](https://concourse-ci.org/fly.html)
 
 ### The garden-ci docker image
 
@@ -125,6 +145,10 @@ There is only one other pipeline: the garden-godoc. Since Garden is a client
 ment as the main way for users to interact with us, it needs to have its godocs
 refreshed whenever we make a change.
 
+## Releasing Garden
+
+TODO: releasing garden
+
 ## Flakes
 
 Given the amount of tests running in our pipeline it often happens that a couple of tests
@@ -146,13 +170,28 @@ concourse-flake-hunter -c https://garden.ci.cf-app.com/ -n main search <regexp>
 The tool will keep listing matching build failures until you Ctrl+c or the history is
 exhausted. This way you can determine how a flake behaves over time.
 
-For more information on our experiences with flakes, check out this [blog post](https://medium.com/@teddyking/the-night-is-dark-and-full-of-flakes-29c529404c3c) by one of Garden's former team members
+For more information on our experiences with flakes, check out this
+[blog post](https://medium.com/@teddyking/the-night-is-dark-and-full-of-flakes-29c529404c3c)
+by one of Garden's former team members
+
+## Hanging tests
+
+Another nasty type of test failure is when a test hangs indefinitley. This is
+hard to spot, since it appears the same as any other running job, but it blocks
+the pipeline. In order to spot these problems we are running all
+[garden-runc-release tests](./Testing.md#running-garden-runc-release-tests)
+with a tool called
+[slowmobius](https://github.com/cloudfoundry/garden-runc-release/blob/develop/ci/helpers/slowmobius).
+Slowmobius wathes the tests and if they take too long fails the job and posts
+to slack. The timeout as well as the slowmobius slack icon can be configured
+[here](https://github.com/cloudfoundry/garden-ci/blob/2e6898f943fc1fdec1f37f80c8d7d2f0769495e2/ci/vars/gcp.yml#L16-L18).
+The pipeline needs to be reloaded for the changes to take effect.
 
 # Enviroments
 
 Like we said earlier, tests in our CI run against live garden bosh deployments with different ops files (flavours) enabled. We also have full CF deployments. Here is a list of these deployments:
 
-## eden environments
+## Eden Environments
 
 Garden deployments in the gating group in CI are all deployed on a director named `eden`. In order to target the `Eden` director and list the deployed environments do the following:
 
@@ -177,8 +216,46 @@ Here is a short description of each one:
 | **rootless-garden**        | a garden deployment with experimental_rootless_mode enabled                                                                                                                                                                       |
 | **treehouse-garden**       | a windows garden deployment                                                                                                                                                                                                       |
 
-## cf deployments
+If you want to create a new garden deployment on eden, the easiest way is to
+get the `clean-garden` manifest, edit it until it fits your needs and deploy it
+under a different name.
 
-TODO: what cf envrironments we have and how to target them
+```
+cd "$HOME/workspace/garden-ci/directors/eden"
+direnv allow # put director connection details in the env
+bosh -d clean-garden manifest > new-garden-env.yml
+# edit manifest
+bosh -d new-garden-env deploy new-garden-env.yml
+```
 
-TODO: slowmobius
+## CF Deployments
+
+Given that Garden is the container engine of Cloud Foundry, at some point it is
+natural to want to spin up a full cf deployment for testing, though we tend to
+be quite conservative about that, because CF is a biggie and its acceptance
+test suite (the [CATS](https://github.com/cloudfoundry/cf-acceptance-tests)) is
+quite flaky and out of the expertise and control of the Garden team. Anyway, we
+have a
+[script](https://github.com/cloudfoundry/garden-ci/blob/2e6898f943fc1fdec1f37f80c8d7d2f0769495e2/directors/lite-me-up.sh#L2)
+to do just that. It is as simple as running `lite-me-up.sh create <env-name>`.
+When it runs to completion the script will produce a directory called
+`<env-name>` that you should commit and push to github, so that you can destroy
+the envrironment when you no longer need it by running `lite-me-up.sh destoy <env-name>`.
+
+As the name suggests the lite-me-up script will deploy CF on a bosh lite
+director. Each deployment has its own direcotr, and you can find some that we
+have been keepiong around if you look in the [directors
+dir](https://github.com/cloudfoundry/garden-ci/tree/master/directors), right
+next to the Eden director. These are being deployed and periodically recreated
+in the non-gating section of the main pipeline. Then some tests are being run
+against them. Let's introduce each one in short.
+
+| Name             | Description                                                                                                                                                                                                                                                             |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **mel-b**        | This is meant to be a cf deployment with a "spicy" garden config. It has experimental features like cpu throttling, containerd for processes and direct grootfs io turned on, the idea being that those are not widely deployed in production, hence not widely tested. |
+| **sleepygary**   | This one is used for benchmarking app creation time on a standard cf deployment.                                                                                                                                                                                        |
+| **croptopmorty** | This one has OCI mode turned on and is used for running the same app creation benchmarks in order to show that OCI mode is (hopefully) more efficient.                                                                                                                  |
+
+## Wavefron monitoring
+
+TODO
