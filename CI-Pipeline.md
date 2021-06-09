@@ -147,7 +147,36 @@ refreshed whenever we make a change.
 
 ## Releasing Garden
 
-TODO: releasing garden
+As already mentioned above, garden-runc-release is released by running
+`garden-runc-shipit` job. By default this will result in a new patch version
+release. If you want to bump major or minor version, you should run
+[garden-runc-bum-major-version](https://garden.ci.cf-app.com/teams/main/pipelines/main/jobs/garden-runc-bump-major-version)
+or [garden-runc-bump
+minor-version](https://garden.ci.cf-app.com/teams/main/pipelines/main/jobs/garden-runc-bump-minor-version)
+accordingly. The
+[version](https://github.com/cloudfoundry/garden-ci/blob/master/ci/pipelines/main/resources/semantic-version.yml)
+is a [smever concourse resource](https://github.com/concourse/semver-resource)
+backed by a file in an s3 bucket.
+
+When you hit shipit the following steps take place:
+
+1. A bosh new bosh release is created from the latest release candidate
+1. The bosh release tarball is uploaded to an s3 bucket (so that it is
+   availabel on
+   https://bosh.io/releases/github.com/cloudfoundry/garden-runc-release)
+1. A new github draft release is created with the all-in-one garden binary
+   attached
+1. The new bosh [release
+   yml](https://github.com/cloudfoundry/garden-runc-release/tree/develop/releases/garden-runc)
+   is committed and pushed to master
+1. The `garden-runc-merge-master` job merges the release commit back into
+   develop
+
+If everything is successful, you need to add some release notes to the draft
+github release and make it public. If something fails, I have bad news for you.
+You have to determine what part of the release process succeeded and what
+failed and decide what to do - either retrigger and hope nothing corrupt was
+pushed to s3/github or sacrifice a patch version and try again.
 
 ## Flakes
 
