@@ -6,13 +6,13 @@ GrootFS is a tool with a command line interface (CLI) that provides filesystem i
 
 ## CLI
 
-The command line interface (CLI) implements the Garden's image plugin binary interface and is used as an image plugin by Garden's . [volumizer](https://github.com/cloudfoundry/garden-runc-release/wiki/Garden-Architecture#volumizer). The CLI consists of the following commands:
+The command line interface (CLI) implements the Garden's image plugin binary interface and is used as an image plugin by Garden's [volumizer](https://github.com/cloudfoundry/garden-runc-release/wiki/Garden-Architecture#volumizer). The CLI consists of the following commands:
 
-- Create: creates a new rootfs and returns information (json document) about it on the standard out. Garden parses that json object and uses its data when building the container `config.json`.
-- Delete: deletes a rootfs, invoked when Garden destroys a container
-- Clean: cleans all unused layers from the cache in the store, invoked when the store size reaches a threshold
-- Lister: lists all the images in the store
-- Stats: returns store stats
+- `Create`: creates a new rootfs and returns information (json document) about it on the standard out. Garden parses that json object and uses its data when building the container `config.json`.
+- `Delete`: deletes a rootfs, invoked when Garden destroys a container
+- `Clean`: cleans all unused layers from the cache in the store, invoked when the store size reaches a threshold
+- `List`: lists all the images in the store
+- `Stats`: returns store stats
 
 ## What is a Root Filesystem (rootfs)?
 
