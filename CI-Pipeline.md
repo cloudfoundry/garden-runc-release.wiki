@@ -66,12 +66,19 @@ their [release page](https://github.com/concourse/concourse/releases) on
 github. Here is how to run the aforementioned guardiand task:
 
 ```
-fly -t garden-ci execute -c "$HOME/workspace/garden-runc-release/ci/tasks/guardian.yml" -i gr-release-develop="$HOME/workspace/garden-runc-release"
+fly -t garden-ci execute --inputs-from main/garden --image garden-ci-image -p -c "$HOME/workspace/garden-runc-release/ci/tasks/guardian.yml" -i gr-release-develop="$HOME/workspace/garden-runc-release"
 ```
 
 You have to provide all inputs declared in the task yaml, some of which might
 be outputs of other tasks. For more information, please check out the fly [help
 page](https://concourse-ci.org/fly.html)
+
+The `scripts/remote-fly` script in garden-runc-release makes this even easier:
+
+```
+"$HOME/workspace/garden-runc-release/scripts/remote-fly" "$HOME/workspace/garden-runc-release/ci/tasks/guardian.yml"
+```
+
 
 ### The garden-ci docker image
 
