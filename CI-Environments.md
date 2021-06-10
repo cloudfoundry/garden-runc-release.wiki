@@ -6,24 +6,24 @@ Garden deployments in the gating group in CI are all deployed on a director name
 
 1. navigate to `garden-ci/directors/eden`
 1. execute `direnv allow` to init the environment (you need to be logged on to LastPass)
-1. bosh deployments
+1. `bosh deployments`
 
 Here is a short description of each one:
 
-| Name                       | Description                                                                                                                                                                                                                       |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **baobab**                 | This is a garen deployment with default properties that we run the periodic performance tests suite (GPATS) against. It is redeployed daily. Tests are run once a day and results are posted in the `garden-ci` channel in slack. |
-| **clean-garden**           | This is another deployment with default properties. We run the acceptance tests (GATS) against it on each commit in garden-runc-release                                                                                           |
-| **ci-boshlite**            | This is a lite deployment of the [bosh director](https://github.com/cloudfoundry/bosh-deployment). We are running our GATS agains the garden server in that deployment to make sure it works fine.                                |
-| **ci-boshlite-latest-grr** | Same as above, but we are using the latest release candidate built by our pipeline                                                                                                                                                |
-| **concourse**              | This is concourse itself. It is deployed on Eden.                                                                                                                                                                                 |
-| **containerd-garden**      | deployed with CONTAINERD_ENABLED=true. See [[Garden Modes]]                                                                                                                                                                       |
-| **cputhrottle-garden**     | deployed with experimental_cpu_throttling enabled. See [[CPU Entitlements]] (TODO: link)                                                                                                                                          |
-| **jackalberry-garden**     | a clean garden deployment used to run the [garden-integration-tests/performance suite](https://github.com/cloudfoundry/garden-integration-tests/tree/master/performance)                                                          |
-| **nerdful-garden**         | deployed with CONTAINERD_ENABLED=true and CONTAINERD_FOR_PROCESSES_ENABLED=true. See [[Garden-Modes]]                                                                                                                             |
-| **performance-garden**     | a clean garden deployment used to run the [garden-performance-acceptance-tests](https://github.com/cloudfoundry/garden-performance-acceptance-tests)                                                                              |
-| **rootless-garden**        | a garden deployment with experimental_rootless_mode enabled                                                                                                                                                                       |
-| **treehouse-garden**       | a windows garden deployment                                                                                                                                                                                                       |
+| Name                       | Description                                                                                                                                                                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **baobab**                 | This is a garden deployment with default properties that we run the periodic performance tests suite (GPATS) against. It is redeployed daily. Tests are run once a day and results are posted in the `garden-ci` channel in slack. |
+| **clean-garden**           | This is another deployment with default properties. We run the acceptance tests (GATS) against it on each commit in garden-runc-release                                                                                            |
+| **ci-boshlite**            | This is a lite deployment of the [bosh director](https://github.com/cloudfoundry/bosh-deployment). We are running our GATS agains the garden server in that deployment to make sure it works fine.                                 |
+| **ci-boshlite-latest-grr** | Same as above, but we are using the latest release candidate built by our pipeline                                                                                                                                                 |
+| **concourse**              | This is concourse itself. It is deployed on Eden.                                                                                                                                                                                  |
+| **containerd-garden**      | deployed with CONTAINERD_ENABLED=true. See [[Garden Modes]]                                                                                                                                                                        |
+| **cputhrottle-garden**     | deployed with experimental_cpu_throttling enabled. See [[CPU Entitlements]] (TODO: link)                                                                                                                                           |
+| **jackalberry-garden**     | a clean garden deployment used to run the [garden-integration-tests/performance suite](https://github.com/cloudfoundry/garden-integration-tests/tree/master/performance)                                                           |
+| **nerdful-garden**         | deployed with CONTAINERD_ENABLED=true and CONTAINERD_FOR_PROCESSES_ENABLED=true. See [[Garden-Modes]]                                                                                                                              |
+| **performance-garden**     | a clean garden deployment used to run the [garden-performance-acceptance-tests](https://github.com/cloudfoundry/garden-performance-acceptance-tests)                                                                               |
+| **rootless-garden**        | a garden deployment with experimental_rootless_mode enabled                                                                                                                                                                        |
+| **treehouse-garden**       | a windows garden deployment                                                                                                                                                                                                        |
 
 If you want to create a new garden deployment on eden, the easiest way is to
 get the `clean-garden` manifest, edit it until it fits your needs and deploy it
@@ -59,11 +59,11 @@ next to the Eden director. These are being deployed and periodically recreated
 in the non-gating section of the main pipeline. Then some tests are being run
 against them. Let's introduce each one in short.
 
-| Name             | Description                                                                                                                                                                                                                                                             |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **mel-b**        | This is meant to be a cf deployment with a "spicy" garden config. It has experimental features like cpu throttling, containerd for processes and direct grootfs io turned on, the idea being that those are not widely deployed in production, hence not widely tested. |
-| **sleepygary**   | This one is used for benchmarking app creation time on a standard cf deployment.                                                                                                                                                                                        |
-| **croptopmorty** | This one has OCI mode turned on and is used for running the same app creation benchmarks in order to show that OCI mode is (hopefully) more efficient.                                                                                                                  |
+| Name             | Description                                                                                                                                                                                                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **mel-b**        | This is meant to be a cf deployment with a "spicy" garden config. It has experimental features like cpu throttling, containerd for processes and direct IO in grootfs turned on, the idea being that those are not widely deployed in production, hence not widely tested. |
+| **sleepygary**   | This one is used for benchmarking app creation time on a standard cf deployment.                                                                                                                                                                                           |
+| **croptopmorty** | This one has OCI mode turned on and is used for running the same app creation benchmarks in order to show that OCI mode is (hopefully) more efficient.                                                                                                                     |
 
 # Wavefront
 
