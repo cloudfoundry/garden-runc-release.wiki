@@ -67,4 +67,38 @@ against them. Let's introduce each one in short.
 
 # Wavefront
 
-TODO
+[Wavefront](https://longboard.wavefront.com) is a dashboard frontend which we use to monitor the health and performance of our test deployments. Its graphs are useful to detect abnormal behaviour, the performance impact of a change, etc.
+
+## Emitting Metrics Data to Wavefront
+
+Wavefront dashboards are highly customisable and passive and it is up to its users to make sure they are feeded with data. Our test deployments are configured to emit three "flavours" of data: system health (load, disk usage, etc.), Garden server data (such as number of goroutines), performance date. As these flavours are quite different, we have implemented different approaches to implement them.
+
+### System Health
+
+System helath data is collected from the output of various commands being run on the host. As system health is an ongoing thing, we use a cron job on every deployment VM to periodically (every hour) collect the health data and send it to Wavefront.
+
+The definition of the cron job is contained in the very deployment manifest (feel free to have a look at e.g. `containerd-garden`). The cron job is created by the [os-conf release](https://github.com/cloudfoundry/os-conf-release)'s `pre-start-script` bosh job - it creates the cron job file `/etc/cron.hourly/wavefront-metrics`. Upon every run, the job creates a metrics file that is posted onto the `/report` endpoint of the [Wavefront REST API](https://code.vmware.com/apis/714/wavefront-rest), the so called `Direct ingestion`, thus emitting multiple values in a single shot.
+
+### Garden Server Data
+
+The Garden server has a special debug endpoint `/debug/vars` which provides Garden related data such as number of goroutines in the server process. VMs emit that data to Wavefront via the `metrics-adapter` bosh job, defined in the [vantablackbox release](https://github.com/masters-of-cats/vantablackbox-release).
+
+The `metrics-adapter` [occasionally](https://github.com/masters-of-cats/vantablackbox-release/blob/116cc8af9f255bdf437a81e2791ba07a9a4ec133/jobs/metrics-adapter/templates/bin/metrics-adapter_ctl.erb#L25-L33) collects the Garden server data and [emits it](https://github.com/masters-of-cats/vantablackbox-release/blob/116cc8af9f255bdf437a81e2791ba07a9a4ec133/src/metrics-adapter/metrics_adapter.go#L88) to the the [wavefront-proxy](https://github.com/wavefrontHQ/wavefront-proxy) that runs within the [`wavefront-proxy`](https://github.com/wavefrontHQ/cloud-foundry-release/blob/master/proxy-bosh-release/jobs/wavefront_proxy/spec) bosh job.
+
+### Performance data
+
+Emitting performance data is built into the [performance tests](https://github.com/cloudfoundry/garden-integration-tests/tree/master/performance). They [send](https://github.com/cloudfoundry/garden-integration-tests/blob/53a897497d6b85b37389cbe8e5065b4720f31435/performance/performance_test.go#L51-L52) the performance data to Wavefront via the wavefront proxy (see above)
+
+Container creation time is sent by the the garden performance acceptance tests as well via a [special Ginkgo reporter](https://github.com/cloudfoundry/garden-performance-acceptance-tests/blob/36780b252cdcd6d5630539ea5a9fea077f36e976/garden_performance_acceptance_tests_suite_test.go#L107-L108)
+
+## The Dashboards
+
+### Deployment System Health
+
+The [Deployment System Health dashboard](<https://longboard.wavefront.com/dashboards/Test-Dynamic-Var#_v01(g:(d:7200,ls:!t,s:1623317420,w:'2h'))>) provides an overview on all test deployments. The dashboard can display the data for either a single deployment, or all the deployments.
+
+### Garden CI Monitor
+
+The [Garden CI Monitor dashboard](<https://longboard.wavefront.com/dashboards/Garden-CI-Monitor#_v01(g:(d:7200,ls:!t,s:1623317559))>) is configured to display aggregated metrics that are important to the Garden project as a whole. For example, it displays the `container creation time` metric from the performance tests. In the past we have seen the metric to increase significantly after pushing a change and that made us aware that the change introduced has a significant performance impact.
+
+The dashboard also displays important CI vitals such as concourse DB usage. In order to ensure smooth concourse DB migration during concourse version bumps it is advisable that the DB disk usage is below 50%.
