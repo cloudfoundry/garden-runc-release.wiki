@@ -16,15 +16,17 @@ The Garden team is currently composed by:
 
 1. Learning
    1. [[Containers Resources]]
-   1. [[Garden Architecture]]
-   1. [[Garden Modes]]
+   1. Garden
+      1. [[Architecture|Garden Architecture]]
+      1. [[Modes|Garden Modes]]
    1. [[GrootFS]]
 1. Working on Garden
    1. [[Workstation Setup]]
-   1. [[Git Repositories]] (includes instructions on how to commit code)
+   1. [[Git Repositories]] and how to commit
    1. [[Testing]]
-   1. [[CI Pipeline]]
-   1. [[CI Environments]]
+   1. CI
+      1. [[Pipeline|CI Pipeline]]
+      1. [[Environments|CI Environments]]
 1. Troubleshooting
    1. [[Don't panic!]]
    1. [[Creating sandbox environments for debugging]]
