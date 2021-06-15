@@ -37,7 +37,7 @@ layers.
 
 As base image layers are read-only for containers, they can be shared across
 different rootfses via simply mounting the upper/lower dirs into different
-overlay mounts thus optimising disk usage and not donwloading layers that are
+overlay mounts thus optimising disk usage and not downloading layers that are
 already downloaded. For example, two containers that have their rootfses based
 on the same base image (such as `ubuntu`) would have their own rootfses with
 their own `workdir`s, but the upper/lower dirs in the overlay mount would be
