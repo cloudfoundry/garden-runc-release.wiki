@@ -1,0 +1,17 @@
+- store must be init-ed prior to calling create
+- base image puller pulls all layers
+  - the image being pulled can be an oci image (local layered oci image), a docker image (remote layered docker image) or a tar (local tarred up rootfs consisting of 1 layer)
+  - each layer is being unpacked to a temp dir in a reexec sandbox so the right mode and ownership can be set
+    - whiteouts: '.wh.\*' and '.wh..wh.opq' are translated to overlayfs whiteouts
+      - .wh.foo hides the file foo
+      - .wh..wh.opq is an opaque whiteout which hides the entire directory contents
+        - tardis applies opaque whiteouts
+      - https://github.com/opencontainers/image-spec/blob/master/layer.md#whiteouts
+      - https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt
+  - the unpacked layer is moved to the final directory in the store
+- image manager does the overlay mount
+- ouptuts an oci compatible image spec containing:
+  - rootfs: path to the rootfs in the store
+  - env: making sure PATH is set properly
+  - mounts: Empty by default (grootfs will do the required overlay mounts, the mountpoint being the rootfs path). Goot needs to be run as root in order to perform the mount. If you want to run groot as an unprivileged user you can pass --without-mount and then mounts will contain all the necessary overlay mount details.
+- triggers garbage collection if --with-clean is passed
