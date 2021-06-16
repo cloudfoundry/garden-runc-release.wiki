@@ -47,7 +47,7 @@ when the first container has been created) which also helps for performance.
 
 _Note_: GrootFS has been designed to be filesystem agnostic, so you can
 implement it on top of any linux filesystem. Historically the team has been
-experimenting with aufs, btrfs, overlayfs, xfs and ex4. For more information on
+experimenting with aufs, btrfs, overlayfs, xfs and ext4. For more information on
 the outcomes of those experiments and insight of why we settled on overlay,
 please read this [blog
 post](https://queenofdowntime.com/blog/container-rootfilesystems-in-prod)

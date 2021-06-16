@@ -1,4 +1,4 @@
-# Why?
+## Why?
 
 The GrootFS ReExecer provides a way to execute functions in the grootfs codebase in different process environments.
 For example, we can define a function to unpack a tarball and have that execute in a `chroot`ed filesystem
@@ -22,12 +22,12 @@ In go, there is no place between fork and exec to perform such preprocessing.
 To launch a command from go code in an initialised namespace, that command needs to be wrapped in another command to perform the initialisation.
 If that wrapper were implemented in go, then it should do the initialisation and then run another `exec.Command()` to finally invoke the desired command.
 
-We use the reexec pattern to provide a space for performing that initialisation.
+We use the reexec pattern to provide a space for performing that initialisation. See [Ed King's blog post](https://medium.com/@teddyking/namespaces-in-go-reexec-3d1295b91af8) for further background.
 
 ## Containers/Storage ReExecer
 
 GrootFS uses the reexec package from [containers/storage](https://github.com/containers/storage/tree/main/pkg/reexec).
-Note that you will also find something very similar, if no identical, in the Docker repositories.
+Note that you will also find something very similar, if not identical, in the Docker repositories.
 
 The reexecer principle is straightforward:
 
@@ -68,4 +68,4 @@ A reexec function is executed using the `Reexec()` method on the object returned
 In fact, the GrootFS ReExecer doubly wraps the Containers/Storage reexecer.
 When registering a function, first another function with the ID suffix `-wrapper` is registered, and this reexecs the intended function.
 See the code for the details: [first registration](https://github.com/cloudfoundry/grootfs/blob/5d15287e662a8d04d793d70bd681b5bd1d607da5/sandbox/reexecer_linux.go#L34), [second registration](https://github.com/cloudfoundry/grootfs/blob/5d15287e662a8d04d793d70bd681b5bd1d607da5/sandbox/reexecer_linux.go#L60).
-See [this commit](https://github.com/cloudfoundry/grootfs/commit/6841d447b7cfb8ed4453c1eddc30f720350a3bec) for details.
+[This commit](https://github.com/cloudfoundry/grootfs/commit/6841d447b7cfb8ed4453c1eddc30f720350a3bec) describes the rationale behind this approach.
