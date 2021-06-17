@@ -61,7 +61,7 @@ post](https://queenofdowntime.com/blog/container-rootfilesystems-in-prod)
 ### init-store
 
 GrootFS requires a place to create its rootfses.
-This is achieved by creating a [sparse file](https://en.wikipedia.org/wiki/Sparse_file) and loop mounting an xfs filesystem on it.
+This is achieved by creating a [sparse file](https://en.wikipedia.org/wiki/Sparse_file) creating an xfs filesystem on it, and loop mounting it.
 Using a sparse file means that we can quickly generate a huge filesystem that initially takes very little space on the parent filesystem.
 Of course this also leads to confusion about how much space is actually used.
 See [understanding grootfs store disk usage](https://github.com/cloudfoundry/garden-runc-release/blob/develop/docs/understanding_grootfs_store_disk_usage.md) for a discussion.
@@ -94,10 +94,13 @@ The xfs filesystem it contains was mounted by GrootFS at `/tmp/store/unprivilege
 
 The subdirectories are used as follows:
 
-- `images`: contains mountpoints of rootfses created by GrootFS
+- `images`: contains a directory per image. Inside there are the `workdir` and
+  `diff` directories used by the overlayfs mount, and `rootfs` where the
+  overlayfs is mounted.
 - `l`: shortname symlinks to volumes
 - `locks`: contains lock files
-- `meta`: contains details about uid/gid mappings and volume sizes
+- `meta`: contains details about uid/gid mappings, volumes used by images, and
+  volume sizes
 - `projectids`: used by xfs to manage quotas
 - `tmp`: temporary storage
 - `volumes`: where the volumes (image layers) are stored
@@ -117,3 +120,10 @@ Better performance can be obtained by setting the direct-io flag on the loop dev
 This avoids caching on the loop device, saving memory, and stops implicit syncing to the disk.
 
 You can choose to enable direct IO as an argument to the init-store call.
+
+### Delete Store
+
+The delete store command removes all the images created in the store, and all volumes,
+then unmounts the backing-store, and deletes the mount path (i.e. store path).
+
+The backing-store file is not deleted, although it possibly should be if you need to reclaim space in it.
