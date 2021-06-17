@@ -13,6 +13,10 @@ interface and is used as an image plugin by Garden's
 [volumizer](https://github.com/cloudfoundry/garden-runc-release/wiki/Garden-Architecture#volumizer).
 The CLI consists of the following commands:
 
+- `InitStore`: used to create a new grootfs store. Required before creating any rootfses.
+- `DeleteStore`: deletes a store created by InitStore.
+- `GenerateVolumeSizeMetadata`: TODO
+- `Capacity`: returns `store_size_bytes` from the config file
 - `Create`: creates a new rootfs and returns information (json document) about
   it on the standard out. Garden parses that json object and uses its data when
   building the container `config.json`.
@@ -47,7 +51,69 @@ when the first container has been created) which also helps for performance.
 
 _Note_: GrootFS has been designed to be filesystem agnostic, so you can
 implement it on top of any linux filesystem. Historically the team has been
-experimenting with aufs, btrfs, overlayfs, xfs and ext4. For more information on
-the outcomes of those experiments and insight of why we settled on overlay,
-please read this [blog
+experimenting with aufs, btrfs, overlayfs, xfs and ext4. For more information
+on the outcomes of those experiments and insight of why we settled on overlayfs
+on top of xfs, please read this [blog
 post](https://queenofdowntime.com/blog/container-rootfilesystems-in-prod)
+
+## Command Details
+
+### init-store
+
+GrootFS requires a place to create its rootfses.
+This is achieved by creating a [sparse file](https://en.wikipedia.org/wiki/Sparse_file) and loop mounting an xfs filesystem on it.
+Using a sparse file means that we can quickly generate a huge filesystem that initially takes very little space on the parent filesystem.
+Of course this also leads to confusion about how much space is actually used.
+See [understanding grootfs store disk usage](https://github.com/cloudfoundry/garden-runc-release/blob/develop/docs/understanding_grootfs_store_disk_usage.md) for a discussion.
+Beware that talk of reclaiming space only applies to the xfs filesystem within the sparse file.
+Once a sparse file expands to accommodate more content, it cannot be shrunk again.
+To do that you would need to copy the sparse file to a new sparse file, and that is not possible with GrootFS and garden.
+So if a filesystem containing a GrootFS is full because of the size of the sparse file, there is no easy fix.
+
+When the command `grootfs --config <CONFIG_FILE> init-store` is run (with store set to an appropriate path in the config file),
+GrootFS creates the following directory structure. E.g. for `store: /tmp/store/unprivileged`:
+
+```
+/tmp/store/
+├── unprivileged/
+│   ├── images/
+│   ├── l/
+│   ├── locks/
+│   ├── meta/
+│   │   ├── dependencies/
+│   │   └── namespace.json
+│   ├── projectids/
+│   ├── tmp/
+│   ├── volumes/
+│   └── whiteout_dev
+└── unprivileged.backing-store
+```
+
+The `unprivileged.backing-store` file is the sparse file containing the xfs filesystem.
+The xfs filesystem it contains was mounted by GrootFS at `/tmp/store/unprivileged`.
+
+The subdirectories are used as follows:
+
+- `images`: contains mountpoints of rootfses created by GrootFS
+- `l`: shortname symlinks to volumes
+- `locks`: contains lock files
+- `meta`: contains details about uid/gid mappings and volume sizes
+- `projectids`: used by xfs to manage quotas
+- `tmp`: temporary storage
+- `volumes`: where the volumes (image layers) are stored
+
+#### Existing Backing Stores
+
+It is possible to Init a store in a location where the backing-store file already exists.
+If it has an xfs filesystem already in it, that will be mounted.
+If not, the filesystem will be created first.
+
+#### Direct IO
+
+The GrootFS store is a loop mounted file.
+Reads and writes to the xfs filesystem inside the store will be cached by the xfs filesystem.
+Also the backing file's reads and writes will be cached inside its filesystem.
+Better performance can be obtained by setting the direct-io flag on the loop device used for the backing file mount.
+This avoids caching on the loop device, saving memory, and stops implicit syncing to the disk.
+
+You can choose to enable direct IO as an argument to the init-store call.
