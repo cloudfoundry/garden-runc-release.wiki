@@ -105,6 +105,17 @@ The subdirectories are used as follows:
 - `tmp`: temporary storage
 - `volumes`: where the volumes (image layers) are stored
 
+#### UID/GID Mapping
+
+Garden uses user namespaces as a security measure, unless using privileged containers.
+This means all users in the container will be mapped to unprivileged users on the host.
+Root in particular is mapped to a userid we call maximus, which is the top of the UID range on the system.
+
+The UID/GID mappings are the same for all containers, and the rootfses created by grootfs need to set appropriate file ownership according to these mappings.
+So if root in the container is mapped to 50000 on the host, a volume in grootfs containing a file that should be owned by root in the container must have uid 50000 set on it.
+The UID/GID mappings are passed as options to the init-store command and are stored in the `meta/namespace.json` file
+where they can be used during the `create` command.
+
 #### Existing Backing Stores
 
 It is possible to Init a store in a location where the backing-store file already exists.
@@ -121,9 +132,23 @@ This avoids caching on the loop device, saving memory, and stops implicit syncin
 
 You can choose to enable direct IO as an argument to the init-store call.
 
-### Delete Store
+### delete-store
 
 The delete store command removes all the images created in the store, and all volumes,
 then unmounts the backing-store, and deletes the mount path (i.e. store path).
 
 The backing-store file is not deleted, although it possibly should be if you need to reclaim space in it.
+
+### create
+
+The create command generates a rootfs in the store, which must have been previously created using init-store.
+
+The command takes a URL for the rootfs image, and an ID for the rootfs.
+The URL can be either:
+
+- a filesystem path to a tarball containing the container base image, e.g. `/path/to/fs.tar`
+- a Docker URL, e.g. `docker://cfgarden/strace`
+- an OCI URL pointing to an OCI on the local filesystem, e.g. `oci:///path/to/oci/file:version`
+
+The tarball URL will result in a single volume / layer, whereas the other two type may result in multiple volumes / layers.
+In all three cases, the layers are stored as tarballs, and grootfs will extract them
