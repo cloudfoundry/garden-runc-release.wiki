@@ -202,4 +202,4 @@ By default, grootfs will mount the image.
 It creates an overlayfs mount of the base layers with `diff` as the upper layer, `workdir` as the work dir,
 and `rootfs` as the mount point.
 
-If the `--without-mount` option was passed to create, then the overlayfs mount information will be included in the spec returned to the user.
+If the `--without-mount` option was passed to create, then the overlayfs mount information will be included in the spec returned to the user. This was intended for rootless operation when grootfs will be running as a non-root user and won't have permission to create a mount. Instead, runc would create the mount in the container namespace.
