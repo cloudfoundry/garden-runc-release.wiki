@@ -141,7 +141,8 @@ The backing-store file is not deleted, although it possibly should be if you nee
 
 ### create
 
-The create command generates a rootfs in the store, which must have been previously created using init-store.
+The create command generates a rootfs in the store.
+The store must have been previously created using init-store.
 
 The command takes a URL for the rootfs image, and an ID for the rootfs.
 The URL can be either:
@@ -152,3 +153,53 @@ The URL can be either:
 
 The tarball URL will result in a single volume / layer, whereas the other two type may result in multiple volumes / layers.
 In all three cases, the layers are stored as tarballs, and grootfs will extract them
+
+#### Pulling the Base Image
+
+The first main step of image creation is pulling the base image.
+First the image information is grabbed using either the `tar_fetcher` or the `layer_fetcher`, depending on the image URL.
+In the case of tar, the info is just the path to the tarball, and a chain ID constructed from some of its attributes.
+The layer_fetcher leans on [containers/image](https://github.com/containers/image) to do the work.
+
+Next the image layers are pulled.
+Since we need to process whiteouts, we must process the layers from lowest to highest.
+Layers have unique IDs, so we can check if we already have the layer, in which case we can exit early.
+Otherwise creating the layer involves creating a new volume for each layer backed by a temporary directory in the store/tmp directory.
+When creating the temp directory we use the Re-execer in case container root permissions are required to change directory ownership.
+Then the local or remote layer, which is always in tar format, is streamed to a tar unpacker.
+This also uses the Re-execer, both for potential ownership requirements, and also to extract within a chrooted environment to protect against untar vulnerabilities.
+
+Interestingly, if the user namespace is used in the re-execer, file ownership works transparently, and so a no-op uid/gid converter is used.
+When a user namespace is not used, uid/gid conversion is done explicitly.
+Why not always use the user namespace and get the correct uids/gids for free?
+
+##### Whiteouts
+
+In multi-layer OCI or docker images, when files or directories present in a lower layer are deleted in an upper layer, [whiteout files](https://github.com/opencontainers/image-spec/blob/master/layer.md#whiteouts) are used as a mask.
+For instance, the file `/usr/bin/danger` might be whited-out using a file named `/usr/bin/.wh.danger`.
+Or the directory `/home/to-delete` and its contents could be removed with a file named `/home/to-delete/.wh..wh.opq`.
+When we extract tarred layers, we have to consider these whiteout files.
+
+Our target format is overlayfs.
+This also uses whiteouts to mask files and directories in lower levels.
+The format is different of course.
+See the definition [here](https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt).
+So as we encounter OCI style whiteouts, we convert them to overlayfs whiteouts, which are implemented with extended file attributes and a special whiteout device.
+
+##### Finalisation
+
+When the layer is completely extracted and overlayfs whiteouts applied, the temporary directory is moved to its permanent location in the store `volumes` directory.
+The link in the `l` directory is also recreated to point to the new location.
+
+#### Image Creation
+
+Once all the image layers exist as volumes in the store, we can create the image.
+A directory matching the requested image ID is created in the store `images` directory.
+A size quota is applied using `tardis`.
+Inside, directories are created for `rootfs`, `diff` and `workdir`.
+
+By default, grootfs will mount the image.
+It creates an overlayfs mount of the base layers with `diff` as the upper layer, `workdir` as the work dir,
+and `rootfs` as the mount point.
+
+If the `--without-mount` option was passed to create, then the overlayfs mount information will be included in the spec returned to the user.
