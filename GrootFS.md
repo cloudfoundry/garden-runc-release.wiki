@@ -162,9 +162,9 @@ In the case of tar, the info is just the path to the tarball, and a chain ID con
 The layer_fetcher leans on [containers/image](https://github.com/containers/image) to do the work.
 
 Next the image layers are pulled.
-Since we need to process whiteouts, we must process the layers from lowest to highest.
+Since we need to process [whiteouts](#whiteouts), we must process the layers from lowest to highest.
 Layers have unique IDs, so we can check if we already have the layer, in which case we can exit early.
-Otherwise creating the layer involves creating a new volume for each layer backed by a temporary directory in the store/tmp directory.
+Otherwise creating the layer involves creating a new volume for each layer, backed by a temporary directory in the store/tmp directory.
 When creating the temp directory we use the Re-execer in case container root permissions are required to change directory ownership.
 Then the local or remote layer, which is always in tar format, is streamed to a tar unpacker.
 This also uses the Re-execer, both for potential ownership requirements, and also to extract within a chrooted environment to protect against untar vulnerabilities.
@@ -193,9 +193,9 @@ The link in the `l` directory is also recreated to point to the new location.
 
 #### Image Creation
 
-Once all the image layers exist as volumes in the store, we can create the image.
+Once all the image layers exist as volumes in the store, the image is created.
 A directory matching the requested image ID is created in the store `images` directory.
-A size quota is applied using `tardis`.
+A size quota is applied using [`tardis`](Tardis).
 Inside, directories are created for `rootfs`, `diff` and `workdir`.
 
 By default, grootfs will mount the image.
