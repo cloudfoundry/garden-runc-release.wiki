@@ -212,3 +212,18 @@ The delete command removes an image.
 It unmounts the image's rootfs, then recursively deletes the contents of the image ID directory in the store, also removing any quota files.
 Base volumes are left intact.
 They might be garbage collected at a later time if unused by other images.
+
+### Clean
+
+The clean command takes a threshold in bytes.
+It calculates the allowed quotas in all the existing images,
+and the size of all the volumes present.
+If the sum of these is greater than the threshold, then the garbage collector is invoked.
+
+The garbage collector first marks all volumes currently unused in any images as eligible for garbage collection.
+Then it iterates through these volumes, removing them.
+
+The garbage collector may also be invoked after a create command,
+depending on the `--with-clean` and `--threshold-bytes` options.
+
+In a garden deployment, the [thresholder](Thresholder) is used to calculate the threshold value to use.
