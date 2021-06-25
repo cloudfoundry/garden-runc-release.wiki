@@ -4,8 +4,7 @@ The Garden API is a set of HTTP endpoints exposed by the Garden server. The API
 is mainly used by Diego to manage containers.
 
 For golang clients (such as Diego), there is a [golang client
-wrapper](https://github.com/cloudfoundry/garden/blob/580cadd489d22cc37ec8fb9836ebb55cf04bb01a/client.go)
-over the API
+wrapper](https://github.com/cloudfoundry/garden/blob/580cadd489d22cc37ec8fb9836ebb55cf04bb01a/client.go).
 
 ## Endpoints
 
@@ -43,22 +42,22 @@ over the API
 Navigating between endpoint route and its implementation is a bit tricky (or
 maybe it's just me), so here is a list of places in the code to look for:
 
-- (`routes.go`)[https://github.com/cloudfoundry/garden/blob/580cadd489d22cc37ec8fb9836ebb55cf04bb01a/routes/routes.go]
+- [`routes.go`](https://github.com/cloudfoundry/garden/blob/580cadd489d22cc37ec8fb9836ebb55cf04bb01a/routes/routes.go)
   defines the API HTTP routes
-- (`server.go`)[https://github.com/cloudfoundry/garden/blob/580cadd489d22cc37ec8fb9836ebb55cf04bb01a/server/server.go]
+- [`server.go`](https://github.com/cloudfoundry/garden/blob/580cadd489d22cc37ec8fb9836ebb55cf04bb01a/server/server.go)
   wires those routes to HTTP handlers
-- (`gardener.go`)[https://github.com/cloudfoundry/guardian/blob/2f945c09a983e47325c314bf1237c31fe5acda62/gardener/gardener.go]
+- [`gardener.go`](https://github.com/cloudfoundry/guardian/blob/2f945c09a983e47325c314bf1237c31fe5acda62/gardener/gardener.go)
   is where non-container specific operations (e.g. `GET /containers`) are
   implemented
-- (`container.go`)[https://github.com/cloudfoundry/guardian/blob/2f945c09a983e47325c314bf1237c31fe5acda62/gardener/container.go]
+- [`container.go`](https://github.com/cloudfoundry/guardian/blob/2f945c09a983e47325c314bf1237c31fe5acda62/gardener/container.go)
   is where container operations (e.g. `GET /containers/:handle/metrics`) are
   implemented
 
 ## Gaol
 
-[`Gaol`](https://github.com/contraband/gaol) is unofficial Garden API CLI
+[`Gaol`](https://github.com/contraband/gaol) is an unofficial Garden API CLI
 client which is pretty useful to quickly try things out (e.g. create a
 container, run a process, attach to a container). It does not expose the
 complete Garden API but you can always clone it and extend it to fit into the
 concrete situation. See the [`Don't Panic -> Calling the Garden API`
-section](./Don%27t-panic%21#calling-the-garden-api) for more details.
+section](../Don't-panic!#calling-the-garden-api) for more details.
