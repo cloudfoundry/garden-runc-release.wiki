@@ -19,6 +19,7 @@ The Garden team is currently composed by:
    1. Garden
       1. [[Architecture|Garden Architecture]]
       1. [[Modes|Garden Modes]]
+      1. [[Garden API]]
    1. [[GrootFS]]
 1. Working on Garden
    1. [[Workstation Setup]]
