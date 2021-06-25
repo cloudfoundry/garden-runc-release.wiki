@@ -206,6 +206,61 @@ If the `--without-mount` option was passed to create, then the overlayfs mount i
 This was intended for rootless operation when grootfs will be running as a non-root user and won't have permission to create a mount.
 Instead, runc would create the mount in the container namespace.
 
+#### Output
+
+The create command sends a fragment of an OCI spec to stdout on completion.
+E.g.
+
+```
+{
+    "ociVersion": "",
+    "process": {
+        "user": {
+            "uid": 0,
+            "gid": 0
+        },
+        "env": [
+            "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "cwd": ""
+    },
+    "root": {
+        "path": "/tmp/store/unprivileged/images/my-id/rootfs"
+    }
+}
+```
+
+If the `--without-mount` option was specified, then mount information will be included:
+
+```
+{
+    "ociVersion": "",
+    "process": {
+        "user": {
+            "uid": 0,
+            "gid": 0
+        },
+        "env": [
+            "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "cwd": ""
+    },
+    "root": {
+        "path": "/tmp/store/unprivileged/images/layers/rootfs"
+    },
+    "mounts": [
+        {
+            "destination": "/",
+            "type": "overlay",
+            "source": "overlay",
+            "options": [
+                "lowerdir=/tmp/store/unprivileged/l/vWEirZk7g1401963,upperdir=/tmp/store/unprivileged/images/layers/diff,workdir=/tmp/store/unprivileged/images/layers/workdir"
+            ]
+        }
+    ]
+}
+```
+
 ### Delete
 
 The delete command removes an image.
