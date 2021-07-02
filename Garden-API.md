@@ -60,4 +60,4 @@ client which is pretty useful to quickly try things out (e.g. create a
 container, run a process, attach to a container). It does not expose the
 complete Garden API but you can always clone it and extend it to fit into the
 concrete situation. See the [`Don't Panic -> Calling the Garden API`
-section](../Don't-panic!#calling-the-garden-api) for more details.
+section](Don't-panic!#calling-the-garden-api) for more details.
