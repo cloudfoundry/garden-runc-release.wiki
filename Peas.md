@@ -83,7 +83,10 @@ and treat them the same regarding attaching, streaming, etc.
 In runc mode, we list containers using the depot. The main containers are the top level directories in the depot.
 Peas appear as directories within the process subdirectory, and differ from normal process by containing a config.json file, describing the pea container.
 
-In containerd for processes mode, there is nothing fundamental to distinguish pea containers from main containers, so we use annotations.
-Pea containers have the `container-type` [annotation](https://github.com/cloudfoundry/guardian/blob/2cab4bbdfcc3ecf9032f6299d3ff5881d5f31043/rundmc/runcontainerd/runpea.go#L47) set to `pea`.
-Main containers have it set to `garden-init`. The pea containers also have a `sandbox-container` annotation containing the main container handle.
-This way we can list main containers, excluding pea containers, and list the peas associated with a main container.
+In containerd for processes mode, containerd does the container management.
+Although container directories are still created in the depot, they are not used to list containers.
+There is nothing fundamental to distinguish pea containers from main containers in containerd, so we use annotations.
+Pea containers have the [`container-type` annotation](https://github.com/cloudfoundry/guardian/blob/2cab4bbdfcc3ecf9032f6299d3ff5881d5f31043/rundmc/runcontainerd/runpea.go#L47) set to `pea`,
+whereas main containers have it set to `garden-init`.
+Pea containers also have a `sandbox-container` annotation set to the main container handle.
+This way we can list main containers excluding pea containers, and list the peas associated with a main container.
