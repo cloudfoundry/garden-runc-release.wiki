@@ -1,5 +1,3 @@
-# Peas
-
 ## Definition
 
 A 'pea' is a special term in _garden_ for a process that is run alongside an existing container,
@@ -51,9 +49,9 @@ Since a pea is nearly a fully-fledged container, the first step is to create its
 In fact, pea creation is very similar to container creation.
 Compare the image creation in the [gardener](https://github.com/cloudfoundry/guardian/blob/2cab4bbdfcc3ecf9032f6299d3ff5881d5f31043/gardener/gardener.go#L266).
 
-It is regretable that the current model has the gardener comprising the volumizer, containerizer and networker,
-and then the containerizer itself then contains a pea creator, which itself needs a volumizer and an exec-runner, which does much of the work of the containerizer.
-Moving the pea-creator to the level of the gardener could create a simpler structure.
+> It is regretable that the current model has the gardener comprising of the volumizer, containerizer and networker,
+> and then the containerizer itself then contains a pea creator, which itself needs a volumizer and an exec-runner, which does much of the work of the containerizer.
+> Moving the pea-creator to the level of the gardener could create a simpler structure.
 
 After a process spec is created, the pea_creator invokes the `ExecRunner` to `RunPea()`.
 In runc mode, and container mode, the pea is created from garden with dadoo and runc.
