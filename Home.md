@@ -15,12 +15,12 @@ The Garden team is currently composed by:
 ## Table of Contents
 
 1. Learning
-   1. [[Containers Resources]]
+   1. [[Containers|Containers Resources]]
    1. Garden
       1. [[Architecture|Garden Architecture]]
       1. [[Modes|Garden Modes]]
       1. [[Peas]]
-      1. [[Garden API]]
+      1. [[API|Garden API]]
    1. [[GrootFS]]
 1. Working on Garden
    1. [[Workstation Setup]]
