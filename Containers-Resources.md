@@ -12,7 +12,7 @@ _"The greatest trick containers ever pulled was convincing the world they existe
 
 It's actually not that hard! A Linux process can be isolated with a few [system calls](https://en.wikipedia.org/wiki/System_call), even from the shell.
 
-- [_Building Containers From Scratch (for fun and profit)_](https://skillsmatter.com/skillscasts/7101-building-containers-from-scratch-for-fun-and-profit) and [_Build Your Own Container Using Less than 100 Lines of Go_](https://www.infoq.com/articles/build-a-container-golang) by [Julian Friedman](https://twitter.com/doctor_julz) (ex-Garden PM and engineer)
+- [_Build Your Own Container Using Less than 100 Lines of Go_](https://www.infoq.com/articles/build-a-container-golang) by [Julian Friedman](https://twitter.com/doctor_julz) (ex-Garden PM and engineer)
 - [_Containers From Scratch_](https://www.youtube.com/watch?v=8fi7uSYlOdc) by [Liz Rice](https://twitter.com/lizrice) ([code](https://github.com/lizrice/containers-from-scratch))
 - [_DIY Linux Containers_](https://github.com/georgethebeatle/diycontainers) by [Georgi Sabev](https://github.com/georgethebeatle) (Garden engineer)
 
