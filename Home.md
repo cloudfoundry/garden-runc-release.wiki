@@ -4,13 +4,7 @@
 
 Garden is not actually developed at the moment, but it is maintained: the team takes care of bugs, dependency updates and security issues. You can find the team in [`#garden`](https://cloudfoundry.slack.com/archives/C033RE5D6) on the [CloudFoundry Slack](https://slack.cloudfoundry.org/).
 
-The Garden team is currently composed by:
-
-- [`@danail-branekov`](https://github.com/danail-branekov)
-- [`@gcapizzi`](https://github.com/gcapizzi)
-- [`@georgethebeatle`](https://github.com/georgethebeatle)
-- [`@kieron-dev`](https://github.com/kieron-dev)
-- [`@mnitchev`](https://github.com/mnitchev)
+The Garden team is currently maintained by the [Cloud Foundry App Runtime Platform Working Group](https://github.com/cloudfoundry/community/blob/main/toc/working-groups/app-runtime-platform.md)
 
 ## Table of Contents
 
